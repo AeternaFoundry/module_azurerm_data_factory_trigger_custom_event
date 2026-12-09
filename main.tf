@@ -19,5 +19,15 @@ resource "azurerm_data_factory_trigger_custom_event" "data_factory_trigger_custo
       parameters = pipeline.value.parameters
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 

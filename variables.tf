@@ -16,6 +16,11 @@ Optional:
     - description
     - subject_begins_with
     - subject_ends_with
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -32,6 +37,12 @@ EOT
     pipeline = list(object({
       name       = string
       parameters = optional(map(string))
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   validation {

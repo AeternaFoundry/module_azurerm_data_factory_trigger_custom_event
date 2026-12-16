@@ -59,7 +59,23 @@ EOT
         can(regex("^[A-Za-z0-9_][^<>*#.%&:\\\\+?/]*$", v.name))
       )
     ])
-    error_message = "invalid name, see https://docs.microsoft.com/en-us/azure/data-factory/naming-rules"
+    error_message = "invalid name, see https://docs.microsoft.com/azure/data-factory/naming-rules"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.data_factory_trigger_custom_events : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.data_factory_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.data_factory_trigger_custom_events : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.eventgrid_topic_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
   }
   validation {
     condition = alltrue([
@@ -67,7 +83,7 @@ EOT
         alltrue([for item in v.pipeline : (can(regex("^[A-Za-z0-9_][^<>*#.%&:\\\\+?/]*$", item.name)))])
       )
     ])
-    error_message = "invalid name, see https://docs.microsoft.com/en-us/azure/data-factory/naming-rules"
+    error_message = "invalid name, see https://docs.microsoft.com/azure/data-factory/naming-rules"
   }
   validation {
     condition = alltrue([
@@ -101,6 +117,5 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
